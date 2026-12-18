@@ -1,0 +1,3162 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>归渊资源分享</title>
+<style>
+
+* {
+    padding: 0;
+    margin: 0;
+    text-decoration: none;
+    list-style: none;
+    font-family: -apple-system,HarmonyOS_Regular,HarmonyOS_Medium,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica Neue,Arial,Noto Sans,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji!important;
+}
+a,a:link,a:visited,a:hover,a:active{
+    text-decoration: none;
+    color:inherit;
+}
+
+body {
+    background-color: rgb(239, 241, 245);
+    
+}
+.header{
+    display: flex;
+    background-color: rgb(0, 0, 0);
+    height: 220px;
+    justify-content: center;
+    align-items: center;
+}
+.logo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.logo img{
+    height: 120px;
+}
+.jieshao{
+    display: flex;
+    height: 100px;
+    justify-content: center;
+    align-items: center;
+    color: rgb(148, 127, 32);
+    font-size: 18px;
+}
+.jieshao a{
+    height: 40px;
+    display: flex;
+    width: 1000px;
+    justify-content: center;
+    align-items: center;
+    border-bottom: 1px solid rgb(214, 218, 224);
+    padding-bottom: 15px;
+}
+.neirong{
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding-bottom: 40px;
+}
+.ruanjian{
+    display: flex;
+    width: 1000px;
+    height: auto;
+
+}
+.sidebar{
+    display: flex;
+    flex-direction: column;
+    width: 156px;
+
+ 
+}
+.mulu{
+    position: relative;
+    display: flex;
+    height: 46px;
+    margin: 8px 4px;
+    padding: 0 10px 0 14px;
+    justify-content: center;
+    align-items: center;
+    border-radius: 12px;
+    background: var(--tn, #f2f4f8);
+    box-shadow: 0 2px 9px rgba(15,23,42,.07);
+    transition: transform .18s ease, box-shadow .2s ease, background .2s ease;
+}
+.mulu::before{
+    content: "";
+    position: absolute; left: 0; top: 9px; bottom: 9px; width: 4px;
+    border-radius: 0 3px 3px 0;
+    background: var(--ac, #8a94a6);
+    transition: width .2s ease;
+}
+.mulu a{
+    color: var(--ac, #475569);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: .3px;
+    white-space: nowrap;
+}
+/* 每个分类：强调色 + 浅底 + 深色 */
+.mulu[data-cat="安装指引"]{--ac:#0fa593;--ac2:#0b8f7a;--tn:#e4f8f4}
+.mulu[data-cat="Adobe"]{--ac:#1d63e6;--ac2:#0f3fae;--tn:#e6eeff}
+.mulu[data-cat="JetBrains"]{--ac:#7c47e8;--ac2:#5b21b6;--tn:#f2ebff}
+.mulu[data-cat="软件开发"]{--ac:#0e3f96;--ac2:#062a6b;--tn:#dde7f7}
+.mulu[data-cat="Autodesk"]{--ac:#0f9fc4;--ac2:#0369a1;--tn:#e3f7fc}
+.mulu[data-cat="游戏"]{--ac:#c92fb0;--ac2:#86198f;--tn:#fce9f8}
+.mulu[data-cat="办公"]{--ac:#12a34a;--ac2:#15803d;--tn:#e6f8ec}
+.mulu[data-cat="其他"]{--ac:#5b6675;--ac2:#374151;--tn:#eceff4}
+.mulu:hover{transform:translateX(2px);box-shadow:0 6px 16px rgba(15,23,42,.14);filter:brightness(.98)}
+/* 选中：整条实心渐变 + 白字，辨识度最强 */
+.mulu.on{
+    background: linear-gradient(135deg, var(--ac, #64748b) 0%, var(--ac2, #334155) 100%);
+    transform: translateX(4px);
+    box-shadow: 0 8px 20px rgba(15,23,42,.22);
+}
+.mulu.on::before{display:none}
+.mulu.on a{color:#fff;font-weight:800;font-size:15.5px;text-shadow:0 1px 2px rgba(0,0,0,.18)}
+
+.xiazai{
+    display: block;
+    width: 1030px;
+    flex-wrap: wrap;
+    margin-left: 20px;
+    margin-top: 10px;
+    background-color: rgba(255,255,255,.72);
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(14px);
+    border-radius: 16px;
+    box-shadow: 0 10px 40px rgba(30,50,90,.10);
+    padding: 18px;
+}
+.sw-title{
+    cursor: pointer;
+    display: flex;
+    height: 55px;
+    align-items: center;
+    color: #ff5500;
+    font-size: 22px;
+    font-weight: 500;
+    margin-bottom: 15px;
+    border-bottom: 1px solid rgb(224, 228, 233);
+}
+.sw-item img{
+  width: 800px;
+}
+.sw-title > .down-arrow{margin:0 6px 0 0;flex:0 0 auto}
+.sw-title .sw-icon{
+    width: 26px;
+    height: 26px;
+    border-radius: 6px;
+    margin: 0 3px 0 0;
+    align-self: center;
+    flex: 0 0 auto;
+    object-fit: contain;
+}
+.sw-title span {
+    display: flex;
+    align-items: center;
+}
+
+.down-arrow {
+    align-self: center;
+    color: #ff5d5d;
+    cursor: pointer;
+    display: inline-block;
+    margin: 0 -8px 0 0;
+    vertical-align: middle;
+    transition: .1s linear;
+}
+.cursor{
+    cursor: pointer;
+}
+i.iconfont {
+    font-size: 18px; 
+    font-weight: bold;
+}
+.sw-item{
+    display: flex;
+    flex-wrap: wrap;
+}
+.dlink {
+    display: flex;
+    width: 50%;
+  }
+.link{
+    display: flex;
+    margin: 10px;
+    width: 400px;
+    height: 50px;
+    align-items: center;
+    background-color: rgba(255, 255, 255, 0.72);
+    border: 2px solid #b3bccb;
+    border-radius: 10px;
+    transition: background-color .22s ease, border-color .2s ease, box-shadow .2s ease, transform .18s ease;
+    cursor: pointer;
+    box-shadow: 0 1px 3px rgba(25,45,80,.04);
+}
+.link:hover {
+    background-color: var(--c2, #fff);
+    border-color: var(--c1, #6f7c8d);
+    box-shadow: 0 8px 20px rgba(25,45,80,.16);
+    transform: translateY(-2px);
+}
+.link:hover a{
+    color: var(--c1, #2b3a4d);
+}
+.link a{
+    width: 500px;
+    
+    font-size: 18px;
+    margin: 5px;
+    font-weight: 500;
+    color: rgba(0, 0, 0, 0.9);
+}
+
+.ad {
+  position: absolute;
+  top: 330px;  
+  margin-left: 1020px;
+
+}
+.ad img {
+  position: relative;
+  width: 380px;
+}
+
+.ad-text {
+  display: block;
+  font-size: 13px;
+}
+
+
+.bottom-right {
+  display: block;
+  width: 40px;
+  position: fixed;
+  right: 5px;
+  bottom: 80px;
+  right: 20px;
+}
+.tooltip{
+  height: 45px;
+}
+.icon-wechat{
+  border-bottom: 1px solid #cecece; /* 在.icon-wechat下方添加一条线 */
+}
+.bottom-icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative; /* 设置为relative以便内部的absolute元素可以相对于这个元素定位 */
+}
+.tooltip{
+  cursor: pointer;  /* 当鼠标悬停在图标上时，光标变为手掌形状 */
+}
+
+.icon-link .icon img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%); /* 使用transform来确保元素完全居中 */
+}
+
+.tooltip{
+  background-color: #fff;
+}
+
+.icon img {
+  width: 20px;  /* 设置图标的宽度 */
+}
+/* 默认情况下，隐藏二维码 */
+.parent-element {
+  position: relative; /* 设置为relative以便内部的absolute元素可以相对于这个元素定位 */
+}
+
+.parent-element:hover .qrcode {
+  visibility: visible;  /* 当鼠标悬停在父元素上时，二维码变为可见 */
+  opacity: 1;  /* 当鼠标悬停在父元素上时，二维码变为不透明 */
+}
+
+.qrcode {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #b8b8b8;
+  margin-right: 10px; /* 设置离右边图标的距离 */
+  position: absolute;
+  right: 100%; /* 这会将二维码图片放在元素的左边 */
+  visibility: hidden;  /* 默认情况下，二维码是隐藏的 */
+  opacity: 0;  /* 默认情况下，二维码是透明的 */
+  transition: visibility 0.5s, opacity 0.5s linear;  /* 这会在0.5秒内改变二维码的可见性和透明度 */
+}
+.qrcode img{
+  width: 180px;
+}
+.icon-wechat:hover .qrcode,
+.icon-appreciation:hover .qrcode {
+  visibility: visible;  /* 当鼠标悬停在图标上时，二维码变为可见 */
+  opacity: 1;  /* 当鼠标悬停在图标上时，二维码变为不透明 */
+}
+
+.qrcode img{
+  margin: 10px;
+}
+/* 当鼠标悬停在图标上时，显示二维码 */
+.icon-wechat:hover .qrcode,
+.icon-appreciation:hover .qrcode {
+  display: block;
+}
+/* 默认情况下，隐藏文字和二维码 */
+.icon-link .text {
+  display: none;
+}
+
+/* 默认情况下，显示图标 */
+.icon-link .icon img {
+  display: block;
+}
+
+/* 当鼠标悬停在图标上时，显示文字和二维码，隐藏图标 */
+.icon-wechat:hover .text,
+.icon-wechat:hover .qrcode,
+.icon-appreciation:hover .text,
+.icon-appreciation:hover .qrcode {
+  display: block;
+}
+
+.icon-wechat:hover .icon img,
+.icon-appreciation:hover .icon img {
+  display: none;
+}
+/* 当鼠标悬停在图标上时，显示文字和二维码，隐藏图标 */
+.icon-wechat:hover .text,
+.icon-appreciation:hover .text {
+  display: block;
+  font-size: 14px; /* 设置文字大小 */
+  color: rgb(42, 172, 177);
+  font-weight: bold;
+  text-align: center; /* 设置文字居中 */
+}
+
+
+
+
+footer {
+  color: #969696;
+  padding: 35px;
+  text-align: center;
+}
+
+@media screen and (max-width: 1280px) {
+    /* 当屏幕宽度小于等于1280px时应用的样式 */
+    .header {
+      
+      flex-direction: column;
+      height: 135px;
+    }
+    
+    .logo img {
+      height: 80px;
+    }
+    
+    .jieshao a {
+      width: 100%;
+    }
+    
+    .ruanjian {
+      width: 100%;
+      flex-direction: column;
+    }
+    
+    .sidebar {
+      width: auto;
+    }
+    
+    .xiazai {
+      width: auto;
+      margin-left: 0;
+    }
+    
+    .dlink {
+      width: 100%;
+    }
+    
+    .link {
+      width: auto;
+      margin: 5px;
+    }
+    
+    .link a {
+      width: auto;
+      font-size: 16px;
+    }
+    .ruanjian {
+        flex-direction: row;
+      }
+      
+      .sidebar {
+        width: 120px;
+      }
+      
+      .xiazai {
+        width: calc(100% - 140px);
+        margin-left: 20px;
+      }
+      .sidebar {
+        width: 80px;
+      }
+      
+      .mulu a {
+        font-size: 12px;
+      }
+      
+      .link a {
+        font-size: 14px;
+      }
+      .ad {
+        display: none;
+      }
+  }
+  
+
+
+
+/* ===== 安装指引 ===== */
+.guide{padding:6px 4px 20px}
+.guide-h{font-size:22px;font-weight:700;color:#2b3038;margin:0 0 6px}
+.guide-sub{font-size:13px;color:#98a1ae;margin:0 0 18px}
+.step{border:1px solid #eef1f6;border-radius:12px;padding:16px 18px;margin-bottom:14px;background:#fcfdff}
+.step-h{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.step-no{flex:0 0 auto;background:#d47319;color:#fff;font-size:13px;font-weight:700;padding:4px 10px;border-radius:8px}
+.step-t{font-size:16px;font-weight:600;color:#2b3038}
+.step-body{display:flex;flex-direction:column;gap:14px;align-items:stretch}
+.step-text{flex:1 1 auto;margin:0;font-size:14px;line-height:1.9;color:#4a515c;white-space:pre-wrap}
+.step-img{flex:1 1 auto;max-width:100%}
+.step-img img{width:100%;max-width:100%;height:auto;border-radius:10px;border:1px solid #e6eaf1;display:block;object-fit:contain}
+.step-img .step-tip{display:none}
+.step-img.empty{min-height:140px;border:1.5px dashed #d9dfe8;border-radius:10px;background:#f7f9fc;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px}
+.step-img.empty .step-tip{display:block;font-size:12.5px;color:#a3abb8;line-height:1.7}
+@media screen and (max-width:1280px){
+  .step-img{flex:1 1 100%}
+}
+/* ===== 搜索栏 ===== */
+.sousuo{max-width:1000px;margin:0 auto 12px;padding:0 10px;display:flex;align-items:center;gap:8px;box-sizing:border-box}
+.sousuo .box{flex:1;display:flex;align-items:center;background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid #e3e7ee;border-radius:10px;padding:0 12px;height:44px;transition:border-color .2s,box-shadow .2s}
+.sousuo .box:focus-within{border-color:#d47319;box-shadow:0 0 0 3px rgba(212,115,25,.12)}
+.sousuo .ico{font-size:15px;color:#b7bec9;margin-right:8px;flex:0 0 auto}
+.sousuo input{flex:1;border:none;outline:none;background:transparent;font-size:15px;color:#2b3038;height:100%;font-family:inherit}
+.sousuo input::placeholder{color:#b0b7c3}
+.sousuo .clear{display:none;flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:#e9edf3;color:#7a828f;font-size:13px;line-height:22px;text-align:center;cursor:pointer}
+.sousuo .clear.show{display:block}
+.sousuo .btn{flex:0 0 auto;height:44px;padding:0 18px;border:none;border-radius:10px;background:#d47319;color:#fff;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit}
+.sousuo .btn:active{background:#b86312}
+.down-arrow{display:inline-block;font-style:normal;font-size:14px;color:#ff5d5d;transition:transform .2s ease}
+.down-arrow.open{transform:rotate(90deg)}
+.mulu{cursor:pointer}
+.mulu a{pointer-events:none}
+#page-search{padding:16px 18px;box-sizing:border-box;--c1:#d47319;--c3:#f0dcc6}
+.sr-cat{font-size:19px;font-weight:700;color:#2b3038;margin:18px 0 4px;padding-bottom:8px;border-bottom:2px solid #f1f3f7}
+.sr-cat:first-child{margin-top:0}
+.sr-group .t{display:inline-block;font-size:15px;font-weight:600;color:#ff5500;margin:8px 0 6px}
+.sr-group .t span{font-size:12px;color:#98a1ae;font-weight:400;margin-left:6px}
+.sr-empty{text-align:center;color:#98a1ae;font-size:14px;padding:60px 0}
+.sr-tip{color:#98a1ae;font-size:13px;margin:6px 0 0}
+@media screen and (max-width:1280px){
+  .sw-title .sw-icon{width:20px;height:20px;margin:0 3px 0 0;border-radius:5px}
+  #bg .blob{opacity:.5;filter:blur(56px)}
+  .xiazai{background-color:rgba(255,255,255,.8)}
+  .sw-title{min-height:48px;padding:8px 10px;border-radius:11px;margin-bottom:9px}
+  .sw-title::before{top:10px;bottom:10px;width:4px}
+  .sw-title > .down-arrow{width:22px;height:22px;line-height:22px;font-size:11px;margin-right:7px}
+  .sw-title .sw-icon{width:29px;height:29px;border-radius:8px;margin-right:9px}
+  .sw-title .cursor > span{font-size:15px}
+  .sidebar{flex:0 0 100px;padding-left:6px}
+  .mulu{height:38px;margin:6px 2px;padding:0 6px 0 9px;border-radius:9px}
+  .mulu::before{top:7px;bottom:7px;width:3px}
+  .mulu a{font-size:12.5px;font-weight:600;letter-spacing:0}
+  .mulu.on a{font-size:13px}
+  .mulu.on{transform:translateX(2px);box-shadow:0 5px 14px rgba(15,23,42,.2)}
+  .mulu.on::before{display:none}
+  .sousuo{padding:0}
+  .jieshao{height:70px}
+  .neirong{align-items:flex-start;padding-bottom:80px}
+  .sidebar{flex:0 0 90px}
+  .xiazai{padding:10px}
+  .link{height:auto;min-height:44px}
+  .link a{width:auto;word-break:break-all}
+  .sw-title{font-size:17px;height:auto;padding:10px 0;margin-bottom:10px}
+}
+
+
+/* ===== 动态背景 ===== */
+#bg{
+    position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none;
+    background: linear-gradient(165deg,#eef4fd 0%,#f4f1fb 45%,#eef7f4 100%);
+}
+#bg .blob{
+    position: absolute; display: block; border-radius: 50%;
+    filter: blur(70px); opacity: .7;
+    will-change: auto;
+}
+#bg .b1{width:520px;height:520px;left:-140px;top:-130px;
+    background: radial-gradient(circle at 30% 30%, #6cb2ff, #b39dff 72%);}
+#bg .b2{width:640px;height:640px;right:-200px;top:-180px;
+    background: radial-gradient(circle at 60% 40%, #ffc46b, #ff9ec4 72%);}
+#bg .b3{width:580px;height:580px;left:6%;bottom:-240px;
+    background: radial-gradient(circle at 40% 60%, #7decc2, #6cb2ff 72%);}
+#bg .b4{width:470px;height:470px;right:4%;bottom:-170px;
+    background: radial-gradient(circle at 50% 50%, #c98cfb, #f9b8dd 72%);}
+@media (prefers-reduced-motion: reduce){
+    #bg .blob{animation: none !important}
+}
+/* 内容压在背景上层 */
+.jieshao,.sousuo,.neirong,footer{position:relative;z-index:1}
+
+/* ===== 内容导航（分组标题）配色 ===== */
+#page-Adobe{--c1:#1d63e6;--c2:#e9f0ff;--c3:#a8c2fa}
+#page-JetBrains{--c1:#7c3aed;--c2:#f1eaff;--c3:#cbb4ff}
+#page-软件开发{--c1:#1d4ed8;--c2:#e7edff;--c3:#a9bdf7}
+#page-Autodesk{--c1:#0284c7;--c2:#e3f5fe;--c3:#9ddcf5}
+#page-游戏{--c1:#a21caf;--c2:#fce9fe;--c3:#e9aef2}
+#page-办公{--c1:#15803d;--c2:#e6f7ed;--c3:#a5e0bd}
+#page-其他{--c1:#475569;--c2:#eef1f6;--c3:#c3ccd9}
+
+/* ===== 分组标题卡片化 ===== */
+.sw-title{
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: auto;
+    min-height: 60px;
+    padding: 10px 16px 10px 16px;
+    margin: 0 0 12px;
+    border: none;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 2px 10px rgba(25,45,80,.06);
+    transition: transform .18s ease, box-shadow .2s ease, background .25s ease;
+}
+.sw-title::before{
+    content: "";
+    position: absolute; left: 0; top: 13px; bottom: 13px; width: 5px;
+    border-radius: 0 4px 4px 0;
+    background: var(--c1, #ff5500);
+}
+.sw-title:hover{transform: translateX(2px); box-shadow: 0 6px 18px rgba(25,45,80,.12)}
+.sw-title.open{background: var(--c2, #fff3ec); box-shadow: 0 8px 22px rgba(25,45,80,.13)}
+.sw-title > .down-arrow{
+    width: 26px; height: 26px; line-height: 26px;
+    text-align: center; border-radius: 50%;
+    background: var(--c2, #fff0e8);
+    color: var(--c1, #ff5500);
+    font-size: 12px; font-weight: 700;
+    margin: 0 10px 0 0; flex: 0 0 auto;
+}
+.sw-title .sw-icon{
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    background: #fff;
+    padding: 3px;
+    object-fit: contain;
+    box-shadow: 0 1px 5px rgba(25,45,80,.16);
+    margin: 0 12px 0 0;
+    flex: 0 0 auto;
+}
+.sw-title .cursor{display: flex; align-items: center; flex: 1 1 auto; min-width: 0}
+.sw-title .cursor > span{
+    color: var(--c1, #ff5500);
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: .3px;
+    line-height: 1.35;
+}
+</style>
+</head>
+<body>
+
+<div id="bg" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><span class="blob b4"></span></div>
+<div class="jieshao">
+  <a target="_blank"><div style="font-weight: bold;">归渊资源分享</div></a>
+</div>
+
+<div class="sousuo">
+  <div class="box">
+    <span class="ico">🔍</span>
+    <input id="searchInput" type="text" placeholder="搜索软件或资源，如 photoshop、cad、idea" autocomplete="off">
+    <span class="clear" id="searchClear">×</span>
+  </div>
+  <button class="btn" id="searchBtn" type="button">搜索</button>
+</div>
+
+<div class="neirong">
+  <div class="ruanjian">
+    <div class="sidebar">
+<div class="mulu" data-cat="安装指引"><a href="javascript:void(0)">下载指引及set-up</a></div>
+<div class="mulu on" data-cat="Adobe"><a href="javascript:void(0)">Adobe</a></div>
+<div class="mulu" data-cat="JetBrains"><a href="javascript:void(0)">JetBrains</a></div>
+<div class="mulu" data-cat="软件开发"><a href="javascript:void(0)">软件开发</a></div>
+<div class="mulu" data-cat="Autodesk"><a href="javascript:void(0)">Autodesk</a></div>
+    </div>
+<div class="xiazai page" id="page-安装指引" style="display:none">
+  <div class="guide">
+    <div class="guide-h">下载指引及解压后无set-up解决办法(图片太小可以按住Ctrl加鼠标滚轮缩放)</div>
+    <div class="guide-sub">按下面步骤操作即可，ste-up消失的解决办法在最底下</div>
+
+      <div class="step">
+        <div class="step-h"><span class="step-t">下载安装包</span></div>
+        <div class="step-body">
+          <p class="step-text">登陆并转存到云盘</p>
+          <div class="step-img">
+            <img src="guide-img/step1.png" alt="第1步截图" onerror="this.style.display='none';this.parentNode.classList.add('empty')">
+            <span class="step-tip">把截图放进 guide-img 文件夹，命名 step1.png 即可自动显示</span>
+          </div>
+        </div>
+      </div>
+      <div class="step">
+        
+        <div class="step-body">
+          <p class="step-text">打开迅雷选中转存的文件点击下载</p>
+          <div class="step-img">
+            <img src="guide-img/step2.png" alt="第2步截图" onerror="this.style.display='none';this.parentNode.classList.add('empty')">
+            <span class="step-tip">把截图放进 guide-img 文件夹，命名 step2.png 即可自动显示</span>
+          </div>
+        </div>
+      </div>
+      <div class="step">
+        
+        <div class="step-body">
+          <p class="step-text">下载完成打开文件，接下来按照视频操作</p>
+          <div class="step-img">
+            <img src="guide-img/step3.png" alt="第3步截图" onerror="this.style.display='none';this.parentNode.classList.add('empty')">
+            <span class="step-tip">把截图放进 guide-img 文件夹，命名 step3.png 即可自动显示</span>
+          </div>
+        </div>
+      </div>
+	  <div class="step">
+	    <div class="step-h"><span class="step-t">解压后没有ste-up解决办法</span></div>
+		<p class="step-text">set-up解决办法</p>
+	    <div class="step-body">
+	      <div class="step-img">
+	        <img src="guide-img/step4.png" alt="第1步截图" onerror="this.style.display='none';this.parentNode.classList.add('empty')">
+	        <span class="step-tip">把截图放进 guide-img 文件夹，命名 step1.png 即可自动显示</span>
+	      </div>
+	    </div>
+	  </div>
+  </div>
+</div>
+<div class="xiazai page" id="page-Adobe" style="display:block"><div class="sw-title">
+<span class="cursor sw-title1">
+<i class="down-arrow">▸</i>
+<span style="margin-left: 0px;">Photoshop
+                            <!--<img src="./gf_files/xin.svg" alt="" style="height: 19px; margin-left: 5px; position: relative; top: 3px;">-->
+</span>
+</span>
+</div>
+<div class="sw-item" id="Adobe-m1" style="display:none">
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/Adobe_Ps.svg" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOLJLoLVWhN8qp6eYWqYFLEjA1?pwd=jpfe#" target="_blank">Mac</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/Adobe_Ps.svg" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOLJMce4CE3ZSO1kkpO2mH8fA1?pwd=hb4u#" target="_blank">ps 插件一键安装版</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/Adobe_Ps.svg" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOLJM_yfUtgHqJE37l0-vlODA1?pwd=rat9#" target="_blank">代替创成式填充的插件 Alpaca 2.9.2</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/Adobe_Ps.svg" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOLJLgZzNOA_kHV7N7JFZXAjA1?pwd=n4sz#" target="_blank">Photoshop 2025 全部版本</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/Adobe_Ps.svg" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOLJLQMS3SUZplxHtZYS1HM9A1?pwd=wab9#" target="_blank">PS2025神经滤镜</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/Adobe_Ps.svg" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOLJLJ46a3ZbBaARpOvfa2tZA1?pwd=ag4d#" target="_blank">PS2024神经滤镜</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/Adobe_Ps.svg" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOLJKcSwOKcsA5N3MNALqoM4A1?pwd=kx3j#" target="_blank">Photoshop(Beta)25.11.2675集成ComfyUI</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/Adobe_Ps.svg" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOLJK2mlTNkkCzI5jh02CRS7A1?pwd=npbp#" target="_blank">Photoshop 25.12</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/Adobe_Ps.svg" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOLJJtL5DnSMZAEyr7TlVCmnA1?pwd=9kke#" target="_blank">Photoshop 25.11</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/Adobe_Ps.svg" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKgvlGyBPvguAgAigblewJlA1?pwd=6pyc#" target="_blank">Photoshop 25.10</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/Adobe_Ps.svg" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKgvzbWqS8NwbVXslINfWOLA1?pwd=8bj3#" target="_blank">Photoshop 25.9</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/Adobe_Ps.svg" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKgw1xBaiU3u7eM-7FMLnobA1?pwd=92ph#" target="_blank">Photoshop 25.8</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/Adobe_Ps.svg" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKgw8-d6HTk2H22Wk_ae0OCA1?pwd=e5db#" target="_blank">Photoshop 25.7</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/Adobe_Ps.svg" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKgwCvZZE9MfW5qEhImPDwaA1?pwd=rfy7#" target="_blank">Photoshop 2024</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/Adobe_Ps.svg" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKgwGJK5ZLbmQzc0s9kjCRZA1?pwd=2pmb#" target="_blank">Photoshop 2023</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/Adobe_Ps.svg" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKgwIdmhHXGSbjg3PITgbaAA1?pwd=e5gg#" target="_blank">Photoshop 2022</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/Adobe_Ps.svg" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKgwIdmhHXGSbjg3PITgbaAA1?pwd=e5gg#" target="_blank">Photoshop 2021</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/Adobe_Ps.svg" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKgwOQcBPvguAgAigblf8E7A1?pwd=qh3e#" target="_blank">Photoshop 2020</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/Adobe_Ps.svg" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKgwR8YRB97BoRGiW-zENjfA1?pwd=vs2x#" target="_blank">Photoshop 2019</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/Adobe_Ps.svg" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKgwVNvZE9MfW5qEhImPIPMA1?pwd=y6pa#" target="_blank">Photoshop 2018</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/Adobe_Ps.svg" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKgwYmqO7kLToCJWERsiyJIA1?pwd=av87#" target="_blank">Photoshop 2017</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/Adobe_Ps.svg" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKgwaLT5ZLbmQzc0s9kjHjlA1?pwd=ksjt#" target="_blank">Photoshop CS6</a>
+</div>
+</div>
+</div>
+<div class="sw-title">
+<span class="cursor sw-title2">
+<i class="down-arrow">▸</i>
+<span style="margin-left: 0px;">Premiere</span>
+<!--<img src="./gf_files/xin.svg" alt="" style="height: 19px; margin-left: 5px; position: relative; top: 3px;">-->
+</span>
+</div>
+<div class="sw-item" id="Adobe-m2" style="display:none">
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/Adobe_Pr.svg" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOLJ5WzJyqdhV4bgyTYv-zZLA1?pwd=p6cc#" target="_blank">Premiere 2025</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/Adobe_Pr.svg" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKgwv0u1khMjfmDF2-22N-yA1?pwd=ymp9#" target="_blank">Premiere 2024</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/Adobe_Pr.svg" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKgx-zew8CpVRYpb2xunQLEA1?pwd=tj2z#" target="_blank">Premiere 2023</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/Adobe_Pr.svg" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKgx38h-898sr9_nkq94QpoA1?pwd=tq8f#" target="_blank">Premiere 2022</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/Adobe_Pr.svg" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKgx61T1khMjfmDF2-22PwJA1?pwd=8baz#" target="_blank">Premiere 2021</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/Adobe_Pr.svg" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKgx9oMlgy34KCC_es1lByZA1?pwd=i9he#" target="_blank">Premiere 2020</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/Adobe_Pr.svg" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKgxEJ0Xi7rwkavauE0QjbDA1?pwd=p7c8#" target="_blank">Premiere 2019</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/Adobe_Pr.svg" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKgxK0sxS0oKlysU-spg3lxA1?pwd=w8yd#" target="_blank">Premiere 2018</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/Adobe_Pr.svg" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKhB44L1H5jLsgdRi7_OfiDA1?pwd=bxh8#" target="_blank">Premiere 2017</a>
+</div>
+</div>
+</div>
+<div class="sw-title">
+<span class="cursor sw-title3">
+<i class="down-arrow">▸</i>
+<span style="margin-left: 0px;">Acrobat</span>
+</span>
+</div>
+<div class="sw-item" id="Adobe-m3" style="display:none">
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/acrobat-reader.svg" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKhB9YHzxH-DGDVJBCsmW5mA1?pwd=q63z#" target="_blank">Acrobat DC 2024</a>
+</div>
+<div class="link">
+<!--<img src="./gf_files/acrobat-reader.svg" alt="Icon" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;">-->
+<a href="" target="_blank"></a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/acrobat-reader.svg" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKhBBkaOF0Y4_XXgYE57BboA1?pwd=cnnt#" target="_blank">Acrobat Pro 2023</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/acrobat-reader.svg" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKhBJhledh7csmMmR9cjcUfA1?pwd=xrne#" target="_blank">Acrobat Pro 2022</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/acrobat-reader.svg" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKhBLXxw8CpVRYpb2xuqXzjA1?pwd=y66w#" target="_blank">Acrobat DC 2021</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/acrobat-reader.svg" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKhBNP07n5QqpPcPUnRFnYRA1?pwd=t37b#" target="_blank">Acrobat DC 2020</a>
+</div>
+</div>
+</div>
+<div class="sw-title">
+<span class="cursor sw-title4">
+<i class="down-arrow">▸</i>
+<span style="margin-left: 0px;">After Effects</span>
+</span>
+</div>
+<div class="sw-item" id="Adobe-m4" style="display:none">
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/Adobe_Ae.svg" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOLJ5x9Uvb-r_y_-OGQMeldoA1?pwd=ujpf#" target="_blank">After Effects 2025</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/Adobe_Ae.svg" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKxW-dQlioIBreQj2V3eyTKA1?pwd=3ras#" target="_blank">After Effects 2024</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/Adobe_Ae.svg" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKxW4ZwVO7YpDRAmsGk5PtYA1?pwd=m8zw#" target="_blank">After Effects 2023</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/Adobe_Ae.svg" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKxW7lt4rCu5VVAtXZdoy9BA1?pwd=unbp#" target="_blank">After Effects 2022</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/Adobe_Ae.svg" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKxWAQ8w8CpVRYpb2y13U_BA1?pwd=s8tz#" target="_blank">After Effects 2021</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/Adobe_Ae.svg" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKxWDhvedh7csmMmR9k17xJA1?pwd=d86v#" target="_blank">After Effects 2020</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/Adobe_Ae.svg" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKxWFpL6HTk2H22Wk_iJhf3A1?pwd=ve8g#" target="_blank">After Effects 2018</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/Adobe_Ae.svg" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKxWI3gP2-weiYTsiItyY_FA1?pwd=nkmi#" target="_blank">After Effects 2017</a>
+</div>
+</div>
+</div>
+<div class="sw-title">
+<span class="cursor sw-title5">
+<i class="down-arrow">▸</i>
+<span style="margin-left: 0px;">Animate</span>
+</span>
+</div>
+<div class="sw-item" id="Adobe-m5" style="display:none">
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/Adobe_An.svg" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOLJ62QZaKeUkHtMlA7vZr0iA1?pwd=72ex#" target="_blank">Animate 2025</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/Adobe_An.svg" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKxWnmhMnD6XEiKW_M-hBqFA1?pwd=4arw#" target="_blank">Animate 2024</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/Adobe_An.svg" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKxWqh0ofhEnD_Qt6EFzgJGA1?pwd=py42#" target="_blank">Animate 2023</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/Adobe_An.svg" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKxWt6MZE9MfW5qEhItdiFPA1?pwd=tmkf#" target="_blank">Animate 2022</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/Adobe_An.svg" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKxWvPMIaILoLIIjE9EjI5kA1?pwd=qwiv#" target="_blank">Animate 2021</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/Adobe_An.svg" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKxWxy0ofhEnD_Qt6EFzi6EA1?pwd=ny2a#" target="_blank">Animate 2020</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/Adobe_An.svg" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKxX-eZ4rCu5VVAtXZdpCCoA1?pwd=em7t#" target="_blank">Animate 2019</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/Adobe_An.svg" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKxX1wr6HTk2H22Wk_iJyjVA1?pwd=7trc#" target="_blank">Animate 2018</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/Adobe_An.svg" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKxX478nkTT96M1wDxTIgI7A1?pwd=d7hj#" target="_blank">Animate 2017</a>
+</div>
+</div>
+</div>
+<div class="sw-title">
+<span class="cursor sw-title6">
+<i class="down-arrow">▸</i>
+<span style="margin-left: 0px;">Audition</span>
+</span>
+</div>
+<div class="sw-item" id="Adobe-m6" style="display:none">
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/Adobe_Au.svg" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOLJ68qLbN1nEXPlUosxQdKCA1?pwd=unde#" target="_blank">Audition 2025</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/Adobe_Au.svg" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKxX9IF1H5jLsgdRi7gauD5A1?pwd=b4f8#" target="_blank">Audition 2024</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/Adobe_Au.svg" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKxXBafgF71EeyTTnqoI9myA1?pwd=q3rj#" target="_blank">Audition 2023</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/Adobe_Au.svg" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKxXELbofhEnD_Qt6EFzm_kA1?pwd=ju5f#" target="_blank">Audition 2022</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/Adobe_Au.svg" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKxXGsh3fhKW84qJi3MDldgA1?pwd=hijz#" target="_blank">Audition 2021</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/Adobe_Au.svg" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKxXJ0hlioIBreQj2V3fhHGA1?pwd=dr4e#" target="_blank">Audition 2020</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/Adobe_Au.svg" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKxXKgg3LuBm6OhK7gwnKWxA1?pwd=cckb#" target="_blank">Audition 2019</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/Adobe_Au.svg" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKxXMn8WZpYS-bV9o2FcK99A1?pwd=ubr5#" target="_blank">Audition 2018</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/Adobe_Au.svg" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOL2OPikK3Cqm0JC4Djrd_vzA1?pwd=fhcj#" target="_blank">Audition 2017</a>
+</div>
+</div>
+</div>
+<div class="sw-title">
+<span class="cursor sw-title7">
+<i class="down-arrow">▸</i>
+<span style="margin-left: 0px;">Bridge</span>
+</span>
+</div>
+<div class="sw-item" id="Adobe-m7" style="display:none">
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/Adobe_Br.svg" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOLJ6EaZ2DfG3_UetXGnWeEWA1?pwd=mbcb#" target="_blank">Bridge 2025</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/Adobe_Br.svg" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKhBY0o7n5QqpPcPUnRFq52A1?pwd=mc68#" target="_blank">Bridge 2024</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/Adobe_Br.svg" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKhB_M7P2-weiYTsiImqpy5A1?pwd=vy8k#" target="_blank">Bridge 2023</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/Adobe_Br.svg" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKhBbfllioIBreQj2YxQt0tA1?pwd=2iqs#" target="_blank">Bridge 2022</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/Adobe_Br.svg" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKhBdcw03zENp2UtGoUrKQVA1?pwd=ik7t#" target="_blank">Bridge 2021</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/Adobe_Br.svg" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKhBfS4-898sr9_nkq98GvoA1?pwd=bs5w#" target="_blank">Bridge 2020</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/Adobe_Br.svg" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKhBiBY1khMjfmDF2-25aUmA1?pwd=gn6g#" target="_blank">Bridge 2019</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/Adobe_Br.svg" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKhBjyQlgy34KCC_es1oiCiA1?pwd=4tvs#" target="_blank">Bridge 2018</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/Adobe_Br.svg" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKhBliKOF0Y4_XXgYE57J1_A1?pwd=2aqa#" target="_blank">Bridge 2017</a>
+</div>
+</div>
+</div>
+<div class="sw-title">
+<span class="cursor sw-title9">
+<i class="down-arrow">▸</i>
+<span style="margin-left: 0px;">Dimension</span>
+</span>
+</div>
+<div class="sw-item" id="Adobe-m8" style="display:none">
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/ADOBE_DN.svg" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKhBoiS1khMjfmDF2-25bDNA1?pwd=qg7i#" target="_blank">Dimension 2021</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/ADOBE_DN.svg" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKhBr7hxTDbJNN7yRAZWIi5A1?pwd=anen#" target="_blank">Dimension 2020</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/ADOBE_DN.svg" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKhBu69O7kLToCJWERsmT_DA1?pwd=rix2#" target="_blank">Dimension 2019</a>
+</div>
+</div>
+</div>
+<div class="sw-title">
+<span class="cursor sw-title10">
+<i class="down-arrow">▸</i>
+<span style="margin-left: 0px;">Dreamweaver</span>
+</span>
+</div>
+<div class="sw-item" id="Adobe-m9" style="display:none">
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/Adobe_Dw.svg" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOL2J_a1hHXGSbjg3PIcCE9RA1?pwd=d4qf#" target="_blank">Dreamweaver 2021</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/Adobe_Dw.svg" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOL2JWDCXi7rwkavauE9xtW5A1?pwd=e93x#" target="_blank">Dreamweaver 2020</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/Adobe_Dw.svg" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKyJWgjVO7YpDRAmsGkOmhAA1?pwd=k35g#" target="_blank">Dreamweaver 2019</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/Adobe_Dw.svg" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKyJU27WZpYS-bV9o2FuGOHA1?pwd=kmhr#" target="_blank">Dreamweaver 2017</a>
+</div>
+</div>
+</div>
+<div class="sw-title">
+<span class="cursor sw-title11">
+<i class="down-arrow">▸</i>
+<span style="margin-left: 0px;">Adobe illustrator</span>
+</span>
+</div>
+<div class="sw-item" id="Adobe-m10" style="display:none">
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/Adobe_Ai.svg" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOLJ3A3Ysq7iZEvjGgYW4uxEA1?pwd=cdzk#" target="_blank">Mac版本</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/Adobe_Ai.svg" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOLJ5K84ZDu-h1D7DGRRUy17A1?pwd=tk9v#" target="_blank">Adobe illustrator 2025</a>
+</div>
+</div>
+
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/Adobe_Ai.svg" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKyJbzIRVa4DbzTH_Gzv0g0A1?pwd=njht#" target="_blank">Adobe illustrator 2024</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/Adobe_Ai.svg" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOL2ISH_hHXGSbjg3PIcBsj6A1?pwd=h79w#" target="_blank">Adobe illustrator 2023</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/Adobe_Ai.svg" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOL2IWUJmAmoH8xDiyaqu0yyA1?pwd=2nyc#" target="_blank">Adobe illustrator 2022</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/Adobe_Ai.svg" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOL2IZJGZd2LcT886O-JJQjwA1?pwd=dtw3#" target="_blank">Adobe illustrator 2021</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/Adobe_Ai.svg" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOL2IaSIgF71EeyTTnqqbfOTA1?pwd=3k7t#" target="_blank">Adobe illustrator 2020</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/Adobe_Ai.svg" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKyJiI9zxH-DGDVJBD-PeghA1?pwd=ztvf#" target="_blank">Adobe illustrator 2019</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/Adobe_Ai.svg" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKyJlWO06YmqWw0BiiX_QbQA1?pwd=jagv#" target="_blank">Adobe illustrator 2018</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/Adobe_Ai.svg" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKyJo9S4rCu5VVAtXZe6N41A1?pwd=fwrk#" target="_blank">Adobe illustrator 2017</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/Adobe_Ai.svg" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKyJqLY5ZLbmQzc0s9sB__7A1?pwd=eect#" target="_blank">Adobe illustrator 2015</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/Adobe_Ai.svg" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKyJse-3fhKW84qJi3MWODBA1?pwd=pq3u#" target="_blank">Adobe illustrator CS6</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/Adobe_Ai.svg" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKyJvugWRygUcJbBpsbsVQQA1?pwd=kp8u#" target="_blank">Adobe illustrator CS5</a>
+</div>
+</div>
+</div>
+<div class="sw-title">
+<span class="cursor sw-title12">
+<i class="down-arrow">▸</i>
+<span style="margin-left: 0px;">InCopy</span>
+</span>
+</div>
+<div class="sw-item" id="Adobe-m11" style="display:none">
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/Adobe_Ic.svg" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOLJ6S2TDnSMZAEyr7TlPmV0A1?pwd=prgs#" target="_blank">InCopy 2025</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/Adobe_Ic.svg" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKhC5YHgF71EeyTTnqh0jddA1?pwd=88cx#" target="_blank">InCopy 2024</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/Adobe_Ic.svg" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKhC7a95ZLbmQzc0s9kmheNA1?pwd=e4sz#" target="_blank">InCopy 2023</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/Adobe_Ic.svg" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKhC9uCmAmoH8xDiyahLSTkA1?pwd=uf4a#" target="_blank">InCopy 2022</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/Adobe_Ic.svg" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKhCBcihHXGSbjg3PITk5K2A1?pwd=zitf#" target="_blank">InCopy 2021</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/Adobe_Ic.svg" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKhCFCcxTDbJNN7yRAZWMYVA1?pwd=a3cx#" target="_blank">InCopy 2020</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/Adobe_Ic.svg" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKhCHJX3LuBm6OhK7gp_Je1A1?pwd=9982#" target="_blank">InCopy 2019</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/Adobe_Ic.svg" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKhCJCAWZpYS-bV9o28PnTfA1?pwd=vmcg#" target="_blank">InCopy 2018</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/Adobe_Ic.svg" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKhCKhRZd2LcT886O-9pPuyA1?pwd=p6nm#" target="_blank">InCopy 2017</a>
+</div>
+</div>
+</div>
+<div class="sw-title">
+<span class="cursor sw-title13">
+<i class="down-arrow">▸</i>
+<span style="margin-left: 0px;">InDesign</span>
+</span>
+</div>
+<div class="sw-item" id="Adobe-m12" style="display:none">
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/Adobe_Id.svg" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOLJ78UryqdhV4bgyTYv0a4CA1?pwd=9yq2#" target="_blank">InDesign 2025</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/Adobe_Id.svg" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKhCNkYlgy34KCC_es1opZhA1?pwd=9exf#" target="_blank">InDesign 2024</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/Adobe_Id.svg" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKhCQQqZd2LcT886O-9pQqSA1?pwd=9t3u#" target="_blank">InDesign 2023</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/Adobe_Id.svg" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKhCSwS6HTk2H22Wk_ahfs1A1?pwd=3s4r#" target="_blank">InDesign 2022</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/Adobe_Id.svg" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKhCUl23LuBm6OhK7gp_LcaA1?pwd=r72x#" target="_blank">InDesign 2021</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/Adobe_Id.svg" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKhCWXqP2-weiYTsiImqyP7A1?pwd=5nw6#" target="_blank">InDesign 2020</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/Adobe_Id.svg" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKhCYSAZE9MfW5qEhImSwHNA1?pwd=zze6#" target="_blank">InDesign 2019</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/Adobe_Id.svg" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKhC_DA1khMjfmDF2-25kJ2A1?pwd=qs2f#" target="_blank">InDesign 2018</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/Adobe_Id.svg" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKhCanm6HTk2H22Wk_ahhCoA1?pwd=hdxa#" target="_blank">InDesign 2017</a>
+</div>
+</div>
+</div>
+<div class="sw-title">
+<span class="cursor sw-title14">
+<i class="down-arrow">▸</i>
+<span style="margin-left: 0px;">Lightroom</span>
+</span>
+</div>
+<div class="sw-item" id="Adobe-m13" style="display:none"><div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/lrc.ico" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOLJ7LapTV2SGpmxMXU8DGpRA1?pwd=gp2a#" target="_blank">Lightroom Classic 2025</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/lrc.ico" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOL2OeYP_oOd0tcIGA-uMhaZA1?pwd=srzy#" target="_blank">Lightroom Classic 2024</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/lrc.ico" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOL2Ko1bCDDHc03cO315qmgoA1?pwd=u4ba#" target="_blank">Lightroom Classic 2023</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/lrc.ico" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOL2KsEuSn6JNgDxzlsOgJq9A1?pwd=aymy#" target="_blank">Lightroom Classic 2022</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/lrc.ico" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOL2Kw7xx_KBgtsl9-YAO8_NA1?pwd=2hym#" target="_blank">Lightroom Classic 2021</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/lrc.ico" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOL2Kz0MlAyfS0Qbj7qzRkaCA1?pwd=ifav#" target="_blank">Lightroom Classic 2020</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/lrc.ico" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOL2L0BLW1Jzlzj2WC-csQ1BA1?pwd=k9up#" target="_blank">Lightroom Classic 2019</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/lrc.ico" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOL2L3FY1Re9E1mJHb5cxkwIA1?pwd=nkmh#" target="_blank">Lightroom Classic 2018</a>
+</div>
+</div>
+
+</div>
+<div class="sw-title">
+<span class="cursor sw-title15">
+<i class="down-arrow">▸</i>
+<span style="margin-left: 0px;">Media Encoder</span>
+</span>
+</div>
+<div class="sw-item" id="Adobe-m14" style="display:none">
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/ME.ico" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOLJ9fJxbN1nEXPlUosxS6U3A1?pwd=dagv#" target="_blank">Media Encoder 2025</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/ME.ico" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKhCmIo6HTk2H22Wk_ahj-3A1?pwd=xu3y#" target="_blank">Media Encoder 2024</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/ME.ico" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKhCth2lioIBreQj2YxR6o8A1?pwd=4saj#" target="_blank">Media Encoder 2023</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/ME.ico" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKhCvSiVO7YpDRAmsGcpVZdA1?pwd=svic#" target="_blank">Media Encoder 2022</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/ME.ico" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKhCy6omAmoH8xDiyahL_tCA1?pwd=kd7n#" target="_blank">Media Encoder 2021</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="./gf_files/ME.ico" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKhCzuwRB97BoRGiW-zI1EpA1?pwd=pr2j#" target="_blank">Media Encoder 2020</a>
+</div>
+</div>
+</div></div>
+<div class="xiazai page" id="page-JetBrains" style="display:none"><div class="sw-title">
+<span class="cursor sw-title1">
+<i class="down-arrow">▸</i>
+<span style="margin-left: 0px;">idea
+                            <!--<img src="./gf_files/xin.svg" alt="" style="height: 19px; margin-left: 5px; position: relative; top: 3px;">-->
+</span>
+</span>
+</div>
+<div class="sw-item" id="JetBrains-m1" style="display:none">
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="idea/idea.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKx_8PWMnD6XEiKW_M-iF6wA1?pwd=iuc9#" target="_blank">IntelliJ IDEA 2023</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="idea/idea.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh6Cn8xTDbJNN7yRAZV8pvA1?pwd=a2ej#" target="_blank">IntelliJ IDEA 2022</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="idea/idea.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh6GFAlgy34KCC_es1nbqWA1?pwd=m9k6#" target="_blank">IntelliJ IDEA 2021</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="idea/idea.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh6IAO-898sr9_nkq97-WvA1?pwd=8jx4#" target="_blank">IntelliJ IDEA 2020</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="idea/idea.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh6KEI06YmqWw0BiiQ58akA1?pwd=vr9a#" target="_blank">IntelliJ IDEA 2019</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="idea/idea.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh6M8i1H5jLsgdRi7_Ni44A1?pwd=yfyy#" target="_blank">IntelliJ IDEA 2018</a>
+</div>
+</div>
+</div>
+<div class="sw-title">
+<span class="cursor sw-title2">
+<i class="down-arrow">▸</i>
+<span style="margin-left: 0px;">pyCharm</span>
+<!--<img src="./gf_files/xin.svg" alt="" style="height: 19px; margin-left: 5px; position: relative; top: 3px;">-->
+</span>
+</div>
+<div class="sw-item" id="JetBrains-m2" style="display:none">
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="idea/pyCharm_idea.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKx_DoBkCP5LfUARqJ1FgVeA1?pwd=kynf#" target="_blank">IntelliJ pyCharm 2023</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="idea/pyCharm_idea.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh6gBD1khMjfmDF2-24j6ZA1?pwd=zjf7#" target="_blank">IntelliJ pyCharm 2022</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="idea/pyCharm_idea.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh6kqiedh7csmMmR9cinWBA1?pwd=w6yw#" target="_blank">IntelliJ pyCharm 2021</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="idea/pyCharm_idea.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh6nSFWZpYS-bV9o28OibaA1?pwd=gr2s#" target="_blank">IntelliJ pyCharm 2020</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="idea/pyCharm_idea.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh6pbgO7kLToCJWERslXTyA1?pwd=kzmx#" target="_blank">IntelliJ pyCharm 2019</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="idea/pyCharm_idea.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh6rVtZE9MfW5qEhImRwILA1?pwd=uzv7#" target="_blank">IntelliJ pyCharm 2018</a>
+</div>
+</div>
+</div>
+<div class="sw-title">
+<span class="cursor sw-title3">
+<i class="down-arrow">▸</i>
+<span style="margin-left: 0px;">webStorm</span>
+</span>
+</div>
+<div class="sw-item" id="JetBrains-m3" style="display:none">
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="idea/webStorm.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOL2NGLP0_24zSII9htb2V8PA1?pwd=677b#" target="_blank">IntelliJ webStorm 2023</a>
+</div>
+<div class="link">
+<img alt="Icon" src="idea/webStorm.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="" target="_blank"></a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="idea/webStorm.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh6vXU3LuBm6OhK7gpZG8tA1?pwd=mf8i#" target="_blank">IntelliJ webStorm 2022</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="idea/webStorm.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh6ytKW6wXHNiyyfDnrn4IA1?pwd=fzx8#" target="_blank">IntelliJ webStorm 2021</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="idea/webStorm.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh7-ub-898sr9_nkq978BHA1?pwd=xtqw#" target="_blank">IntelliJ webStorm 2020</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="idea/webStorm.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh72RE7n5QqpPcPUnRF1hJA1?pwd=yers#" target="_blank">IntelliJ webStorm 2019</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="idea/webStorm.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh74XT7n5QqpPcPUnRF280A1?pwd=b4km#" target="_blank">IntelliJ webStorm 2018</a>
+</div>
+</div>
+</div>
+<div class="sw-title">
+<span class="cursor sw-title4">
+<i class="down-arrow">▸</i>
+<span style="margin-left: 0px;">phpStorm</span>
+</span>
+</div>
+<div class="sw-item" id="JetBrains-m4" style="display:none">
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="idea/phpstorm.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKx_uoY_wgh8tes74z5Eo7zA1?pwd=i9kc#" target="_blank">IntelliJ phpStorm 2023</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="idea/phpstorm.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh77y_mAmoH8xDiyahKZk7A1?pwd=59i8#" target="_blank">IntelliJ phpStorm 2022</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="idea/phpstorm.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh7CFAxS0oKlysU-spiUzhA1?pwd=eddt#" target="_blank">IntelliJ phpStorm 2021</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="idea/phpstorm.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh7E6FIaILoLIIjE97StK1A1?pwd=qibv#" target="_blank">IntelliJ phpStorm 2020</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="idea/phpstorm.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh7G2pedh7csmMmR9cisheA1?pwd=kvz2#" target="_blank">IntelliJ phpStorm 2019</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="idea/phpstorm.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh7I3YU5wFfuVp-5Q8lRj-A1?pwd=sfje#" target="_blank">IntelliJ phpStorm 2018</a>
+</div>
+</div>
+</div>
+<div class="sw-title">
+<span class="cursor sw-title5">
+<i class="down-arrow">▸</i>
+<span style="margin-left: 0px;">ReSharper</span>
+</span>
+</div>
+<div class="sw-item" id="JetBrains-m5" style="display:none">
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="idea/resharper.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKxa0LY1H5jLsgdRi7gc3hoA1?pwd=25mb#" target="_blank">IntelliJ ReSharper 2023</a>
+</div>
+</div>
+</div>
+<div class="sw-title">
+<span class="cursor sw-title6">
+<i class="down-arrow">▸</i>
+<span style="margin-left: 0px;">Rider</span>
+</span>
+</div>
+<div class="sw-item" id="JetBrains-m6" style="display:none">
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="idea/rider.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKxa6thlioIBreQj2V3ghRKA1?pwd=9jc5#" target="_blank">IntelliJ Rider 2023</a>
+</div>
+</div>
+</div>
+<div class="sw-title">
+<span class="cursor sw-title7">
+<i class="down-arrow">▸</i>
+<span style="margin-left: 0px;">CLion</span>
+</span>
+</div>
+<div class="sw-item" id="JetBrains-m7" style="display:none">
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="idea/clion.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKxaC48WcHKtls7WUNklIeNA1?pwd=k6ni#" target="_blank">IntelliJ CLion 2023</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="idea/clion.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh7Vz0U5wFfuVp-5Q8lUFqA1?pwd=exj8#" target="_blank">IntelliJ CLion 2022</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="idea/clion.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh7YXV1eJExPTzDPgNGN3PA1?pwd=szyv#" target="_blank">IntelliJ CLion 2021</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="idea/clion.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh7_ku7n5QqpPcPUnRF7IqA1?pwd=s4fe#" target="_blank">IntelliJ CLion 2020</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="idea/clion.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh7c58Zd2LcT886O-9odoGA1?pwd=xqnd#" target="_blank">IntelliJ CLion 2019</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="idea/clion.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh7fBRVO7YpDRAmsGco_bAA1?pwd=3h63#" target="_blank">IntelliJ CLion 2018</a>
+</div>
+</div>
+</div>
+<div class="sw-title">
+<span class="cursor sw-title9">
+<i class="down-arrow">▸</i>
+<span style="margin-left: 0px;">DataGrip</span>
+</span>
+</div>
+<div class="sw-item" id="JetBrains-m8" style="display:none">
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="idea/datagrip.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKxaHA4VO7YpDRAmsGk6wWmA1?pwd=nzfj#" target="_blank">IntelliJ DataGrip 2023</a>
+</div>
+</div>
+</div>
+<div class="sw-title">
+<span class="cursor sw-title10">
+<i class="down-arrow">▸</i>
+<span style="margin-left: 0px;">GoLand</span>
+</span>
+</div>
+<div class="sw-item" id="JetBrains-m9" style="display:none">
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="idea/goland.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKxaN07-898sr9_nkqGblZIA1?pwd=mfgp#" target="_blank">IntelliJ GoLand 2023</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="idea/goland.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh7k8uzxH-DGDVJBCslrruA1?pwd=zxxs#" target="_blank">IntelliJ GoLand 2022</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="idea/goland.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh7nD8BPvguAgAigbli5P_A1?pwd=v2gt#" target="_blank">IntelliJ GoLand 2021</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="idea/goland.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh7r-26HTk2H22Wk_ags2yA1?pwd=ncww#" target="_blank">IntelliJ GoLand 2020</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="idea/goland.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh7v9wedh7csmMmR9cize6A1?pwd=wh6z#" target="_blank">IntelliJ GoLand 2019</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="idea/goland.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh7xI-gF71EeyTTnqh-yMlA1?pwd=rppc#" target="_blank">IntelliJ GoLand 2018</a>
+</div>
+</div>
+</div>
+<div class="sw-title">
+<span class="cursor sw-title11">
+<i class="down-arrow">▸</i>
+<span style="margin-left: 0px;">ReSharper C++</span>
+</span>
+</div>
+<div class="sw-item" id="JetBrains-m10" style="display:none">
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="idea/resharper_Cplusplus.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKxaUFp_wgh8tes74z5F-EsA1?pwd=twuz#" target="_blank">IntelliJ ReSharper C++ 2023</a>
+</div>
+</div>
+</div></div>
+<div class="xiazai page" id="page-软件开发" style="display:none"><div class="sw-title">
+<span class="cursor sw-title1">
+<i class="down-arrow">▸</i>
+<span style="margin-left: 0px;">Navicat
+                            <!--<img src="./gf_files/xin.svg" alt="" style="height: 19px; margin-left: 5px; position: relative; top: 3px;">-->
+</span>
+</span>
+</div>
+<div class="sw-item" id="软件开发-m1" style="display:none">
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="rjkf/Navicat.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh8ILCP2-weiYTsiImqEkHA1?pwd=j4x6#" target="_blank">Navicat(mac版)</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="rjkf/Navicat.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh8L8QXi7rwkavauE0TMjfA1?pwd=gtcg#" target="_blank">Navicat 17</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="rjkf/Navicat.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh8NKllioIBreQj2YxQHKmA1?pwd=f2eb#" target="_blank">Navicat 16</a>
+</div>
+</div>
+</div>
+<div class="sw-title">
+<span class="cursor sw-title2">
+<i class="down-arrow">▸</i>
+<span style="margin-left: 0px;">keil</span>
+<!--<img src="./gf_files/xin.svg" alt="" style="height: 19px; margin-left: 5px; position: relative; top: 3px;">-->
+</span>
+</div>
+<div class="sw-item" id="软件开发-m2" style="display:none">
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="rjkf/keil.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh8SKI5ZLbmQzc0s9km4ndA1?pwd=z77w#" target="_blank">keil软件+stm32库</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="rjkf/keil.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh8UJ7BPvguAgAigbliDsnA1?pwd=72qc#" target="_blank">Keil uvision5 C51v957</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="rjkf/keil.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh8WFGqS8NwbVXslINigk2A1?pwd=pngq#" target="_blank">Keil uvision5 C51v959</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="rjkf/keil.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh8XymWcHKtls7WUNdWG65A1?pwd=3g47#" target="_blank">Keil uvision5 MDKv518</a>
+</div>
+</div>
+</div>
+<div class="sw-title">
+<span class="cursor sw-title3">
+<i class="down-arrow">▸</i>
+<span style="margin-left: 0px;">Visual Studio</span>
+</span>
+</div>
+<div class="sw-item" id="软件开发-m3" style="display:none">
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="rjkf/visual_studio.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh8elGO7kLToCJWERsltmgA1?pwd=jerv#" target="_blank">Visual Studio 2022</a>
+</div>
+<div class="link">
+<img alt="Icon" src="rjkf/visual_studio.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="" target="_blank"></a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="rjkf/visual_studio.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh8hHizxH-DGDVJBCsm2XxA1?pwd=7dq5#" target="_blank">Visual Studio 2019</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="rjkf/visual_studio.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh8kEdXi7rwkavauE0TRAnA1?pwd=hrbc#" target="_blank">Visual Studio 2017</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="rjkf/visual_studio.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh8m5h1khMjfmDF2-257MnA1?pwd=m9it#" target="_blank">Visual Studio 2015</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="rjkf/visual_studio.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh8nqNhHXGSbjg3PITjWuFA1?pwd=hk6r#" target="_blank">Visual Studio 2013</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="rjkf/visual_studio.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh8pWqP2-weiYTsiImqKyUA1?pwd=txtu#" target="_blank">Visual Studio2012</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="rjkf/visual_studio.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh8sTn03zENp2UtGoUqsi6A1?pwd=ppht#" target="_blank">Visual Studio 2010</a>
+</div>
+</div>
+</div>
+<div class="sw-title">
+<span class="cursor sw-title4">
+<i class="down-arrow">▸</i>
+<span style="margin-left: 0px;">Visual Studio Code</span>
+</span>
+</div>
+<div class="sw-item" id="软件开发-m4" style="display:none">
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="rjkf/visual_studio_code.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh8yJZWcHKtls7WUNdWLM4A1?pwd=48jf#" target="_blank">Visual Studio Code 2023</a>
+</div>
+</div>
+</div>
+<div class="sw-title">
+<span class="cursor sw-title5">
+<i class="down-arrow">▸</i>
+<span style="margin-left: 0px;">LabVIEW</span>
+</span>
+</div>
+<div class="sw-item" id="软件开发-m5" style="display:none">
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="rjkf/labview.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh91ZRofhEnD_Qt6E8oJcsA1?pwd=eyiu#" target="_blank">LabVIEW 2024</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="rjkf/labview.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh93VXMnD6XEiKW_LtP0yTA1?pwd=6bnc#" target="_blank">LabVIEW 2023</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="rjkf/labview.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh95ag6HTk2H22Wk_ah6qiA1?pwd=siys#" target="_blank">LabVIEW 2022</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="rjkf/labview.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh98F8aiU3u7eM-7FMOwHSA1?pwd=nraz#" target="_blank">LabVIEW 2021</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="rjkf/labview.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh9ADhU5wFfuVp-5Q8lmlHA1?pwd=7bvz#" target="_blank">LabVIEW 2020</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="rjkf/labview.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh9BrXMnD6XEiKW_LtP23MA1?pwd=g4mu#" target="_blank">LabVIEW 2019</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="rjkf/labview.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh9E8nIaILoLIIjE97TIGgA1?pwd=8a5z#" target="_blank">LabVIEW 2018</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="rjkf/labview.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh9GOjxS0oKlysU-spixxSA1?pwd=3chf#" target="_blank">LabVIEW 2017</a>
+</div>
+</div>
+</div>
+<div class="sw-title">
+<span class="cursor sw-title6">
+<i class="down-arrow">▸</i>
+<span style="margin-left: 0px;">SecureCRT</span>
+</span>
+</div>
+<div class="sw-item" id="软件开发-m6" style="display:none">
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="rjkf/securecrt.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh9KzHedh7csmMmR9cjGOfA1?pwd=gqvg#" target="_blank">SecureCRT8安装包带安装激活视频</a>
+</div>
+</div>
+</div>
+<div class="sw-title">
+<span class="cursor sw-title7">
+<i class="down-arrow">▸</i>
+<span style="margin-left: 0px;">Xshell</span>
+</span>
+</div>
+<div class="sw-item" id="软件开发-m7" style="display:none">
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="rjkf/xshell.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh9OtA06YmqWw0BiiQ5e3zA1?pwd=g3qc#" target="_blank">Xshell7安装包带安装激活视频</a>
+</div>
+</div>
+</div>
+<div class="sw-title">
+<span class="cursor sw-title9">
+<i class="down-arrow">▸</i>
+<span style="margin-left: 0px;">Axure</span>
+</span>
+</div>
+<div class="sw-item" id="软件开发-m8" style="display:none">
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="rjkf/axure.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh9URZedh7csmMmR9cjHv_A1?pwd=n9jw#" target="_blank">Axure RP Pro9.0</a>
+</div>
+</div>
+</div>
+<div class="sw-title">
+<span class="cursor sw-title10">
+<i class="down-arrow">▸</i>
+<span style="margin-left: 0px;">Anaconda</span>
+</span>
+</div>
+<div class="sw-item" id="软件开发-m9" style="display:none">
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="rjkf/anaconda.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh9YmdgF71EeyTTnqh0FjPA1?pwd=g3gv#" target="_blank">Anaconda2023</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="rjkf/anaconda.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh9aAy3LuBm6OhK7gpZq39A1?pwd=ck7b#" target="_blank">Anaconda2022</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="rjkf/anaconda.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh9c5DhHXGSbjg3PITjfohA1?pwd=v2z4#" target="_blank">Anaconda2021</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="rjkf/anaconda.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh9f1s1H5jLsgdRi7_OSdxA1?pwd=evcz#" target="_blank">Anaconda2020</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="rjkf/anaconda.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh9hEH06YmqWw0BiiQ5gkmA1?pwd=7rwm#" target="_blank">Anaconda2019</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="rjkf/anaconda.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh9j8MMnD6XEiKW_LtP7mTA1?pwd=fdnk#" target="_blank">Anaconda2018</a>
+</div>
+</div>
+</div>
+<div class="sw-title">
+<span class="cursor sw-title11">
+<i class="down-arrow">▸</i>
+<span style="margin-left: 0px;">Android Studio</span>
+</span>
+</div>
+<div class="sw-item" id="软件开发-m10" style="display:none">
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="rjkf/Android_studio.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh9mN2xS0oKlysU-spj1IJA1?pwd=vcic#" target="_blank">Android Studio2022</a>
+</div>
+</div>
+</div>
+<div class="sw-title">
+<span class="cursor sw-title12">
+<i class="down-arrow">▸</i>
+<span style="margin-left: 0px;">typora</span>
+</span>
+</div>
+<div class="sw-item" id="软件开发-m11" style="display:none">
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="rjkf/typora.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh9qmP1eJExPTzDPgNGnxZA1?pwd=nhnd#" target="_blank">typora 1.9.4</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="rjkf/typora.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh9u0nhHXGSbjg3PITji5jA1?pwd=pfm9#" target="_blank">typora 1.9.3</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="rjkf/typora.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh9w-XhHXGSbjg3PITjiPVA1?pwd=kk2v#" target="_blank">typora 1.8.5</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="rjkf/typora.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh9xjsedh7csmMmR9cjNR_A1?pwd=5xzd#" target="_blank">typora 1.7.6</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="rjkf/typora.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh9zx3aiU3u7eM-7FMP5g2A1?pwd=5nem#" target="_blank">typora 1.6.5</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="rjkf/typora.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh9zx3aiU3u7eM-7FMP5g2A1?pwd=5nem#" target="_blank">typora 1.5.6</a>
+</div>
+</div>
+</div></div>
+<div class="xiazai page" id="page-Autodesk" style="display:none"><div class="sw-title">
+<span class="cursor sw-title1">
+<i class="down-arrow">▸</i>
+<span style="margin-left: 0px;">Autodesk全家桶一键激活带视频教程
+                            <!--<img src="./gf_files/xin.svg" alt="" style="height: 19px; margin-left: 5px; position: relative; top: 3px;">-->
+</span>
+</span>
+</div>
+<div class="sw-item" id="Autodesk-m1" style="display:none">
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="Autodesk/Autodesk.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh0jPAgF71EeyTTnqgzQBrA1?pwd=hnax#" target="_blank">全家桶激活工具及教程</a>
+</div>
+</div>
+</div>
+<div class="sw-title">
+<span class="cursor sw-title2">
+<i class="down-arrow">▸</i>
+<span style="margin-left: 0px;">AutoCAD基础版</span>
+<!--<img src="./gf_files/xin.svg" alt="" style="height: 19px; margin-left: 5px; position: relative; top: 3px;">-->
+</span>
+</div>
+<div class="sw-item" id="Autodesk-m2" style="display:none">
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="Autodesk/wjj.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh0qYxZd2LcT886O-9nM7wA1?pwd=awzp#" target="_blank">CAD插件合集包</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="Autodesk/AutoCAD.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh0sP5RB97BoRGiW-zFdLOA1?pwd=aqvn#" target="_blank">CAD 2025</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="Autodesk/AutoCAD.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh0uSilioIBreQj2YxOenRA1?pwd=ya6z#" target="_blank">CAD 2024</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="Autodesk/AutoCAD.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKyGCsFqS8NwbVXslIVBoiRA1?pwd=g6di#" target="_blank">CAD 2023</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="Autodesk/AutoCAD.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOL2IrXAIaILoLIIjE9H1hgWA1?pwd=v9a2#" target="_blank">CAD 2022</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="Autodesk/AutoCAD.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKyGHmj7n5QqpPcPUnYfnzTA1?pwd=ebz2#" target="_blank">CAD 2021</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="Autodesk/AutoCAD.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh0wURMnD6XEiKW_LtNLdgA1?pwd=jd6v#" target="_blank">CAD 2020</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="Autodesk/AutoCAD.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKyGVgcWRygUcJbBpsbr2MVA1?pwd=2vwt#" target="_blank">CAD 2019</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="Autodesk/AutoCAD.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKyGYMoqS8NwbVXslIVBzSYA1?pwd=imkt#" target="_blank">CAD 2018</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="Autodesk/AutoCAD.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKyG_Um3fhKW84qJi3MUxu3A1?pwd=vynp#" target="_blank">CAD 2017</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="Autodesk/AutoCAD.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKyGbxFhHXGSbjg3PIaAnDpA1?pwd=s5fu#" target="_blank">CAD 2016</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="Autodesk/AutoCAD.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKyGe7P1H5jLsgdRi7gsVRQA1?pwd=tj27#" target="_blank">CAD 2015</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="Autodesk/AutoCAD.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKyGghxIaILoLIIjE9F-TcEA1?pwd=cq98#" target="_blank">CAD 2014</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="Autodesk/AutoCAD.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKyGk79U5wFfuVp-5QGivUWA1?pwd=384f#" target="_blank">CAD 2013</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="Autodesk/AutoCAD.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKyGlxGlioIBreQj2V3wnP7A1?pwd=8bh2#" target="_blank">CAD 2012</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="Autodesk/AutoCAD.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKyGoZwaiU3u7eM-7FTy1DyA1?pwd=mj48#" target="_blank">CAD 2011</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="Autodesk/AutoCAD.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKyGrOxBPvguAgAigbtELuzA1?pwd=7afm#" target="_blank">CAD 2010</a>
+</div>
+</div>
+
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="Autodesk/AutoCAD.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh1-CcxS0oKlysU-sphCMiA1?pwd=3qak#" target="_blank">CAD 2008</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="Autodesk/AutoCAD.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh12pj-898sr9_nkq95rWfA1?pwd=z65f#" target="_blank">CAD 2007</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="Autodesk/AutoCAD.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh15-rw8CpVRYpb2xuod8jA1?pwd=ijvt#" target="_blank">CAD 2006</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="Autodesk/AutoCAD.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh17FK1eJExPTzDPgNF6oLA1?pwd=vnaz#" target="_blank">CAD 2005</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="Autodesk/AutoCAD.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh19UdofhEnD_Qt6E8me1ZA1?pwd=ydfp#" target="_blank">CAD 2004</a>
+</div>
+</div>
+</div>
+<div class="sw-title">
+<span class="cursor sw-title3">
+<i class="down-arrow">▸</i>
+<span style="margin-left: 0px;">AutoCAD精简版</span>
+</span>
+</div>
+<div class="sw-item" id="Autodesk-m3" style="display:none">
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="Autodesk/AutoCAD.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh1DhfZE9MfW5qEhImQlVUA1?pwd=bn79#" target="_blank">AutoCAD 2025精简版</a>
+</div>
+<div class="link">
+<img alt="Icon" src="Autodesk/AutoCAD.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="" target="_blank"></a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="Autodesk/AutoCAD.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh1Gfd03zENp2UtGoUpS7CA1?pwd=cbwc#" target="_blank">AutoCAD 2024精简版</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="Autodesk/AutoCAD.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh1IovofhEnD_Qt6E8mfXaA1?pwd=qitg#" target="_blank">AutoCAD 2023精简版</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="Autodesk/AutoCAD.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh1KmjRB97BoRGiW-zFithA1?pwd=yrej#" target="_blank">AutoCAD 2022精简版</a>
+</div>
+</div>
+</div>
+<div class="sw-title">
+<span class="cursor sw-title4">
+<i class="down-arrow">▸</i>
+<span style="margin-left: 0px;">AutoCAD建筑版</span>
+</span>
+</div>
+<div class="sw-item" id="Autodesk-m4" style="display:none">
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="Autodesk/AutoCAD.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh1Nn0mAmoH8xDiyahJUvvA1?pwd=6rxu#" target="_blank">AutoCAD 2025建筑版</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="Autodesk/AutoCAD.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh1To7lgy34KCC_es1mWywA1?pwd=ahk4#" target="_blank">AutoCAD 2024建筑版</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="Autodesk/AutoCAD.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOL2IjtNW6wXHNiyyfDxL_SRA1?pwd=yxn5#" target="_blank">AutoCAD 2023建筑版</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="Autodesk/AutoCAD.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh1WhtmAmoH8xDiyahJWUfA1?pwd=2qme#" target="_blank">AutoCAD 2022建筑版</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="Autodesk/AutoCAD.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh1Zc9lioIBreQj2YxOni1A1?pwd=a9av#" target="_blank">AutoCAD 2021建筑版</a>
+</div>
+</div>
+</div>
+<div class="sw-title">
+<span class="cursor sw-title5">
+<i class="down-arrow">▸</i>
+<span style="margin-left: 0px;">AutoCAD电气版</span>
+</span>
+</div>
+<div class="sw-item" id="Autodesk-m5" style="display:none">
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="Autodesk/AutoCAD.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh1cBzVO7YpDRAmsGcnIwZA1?pwd=bg8x#" target="_blank">AutoCAD 2025电气版</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="Autodesk/AutoCAD.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh1eh23LuBm6OhK7gpYCgVA1?pwd=fjwr#" target="_blank">AutoCAD 2024电气版</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="Autodesk/AutoCAD.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKyHNdO-898sr9_nkqGsX97A1?pwd=nb49#" target="_blank">AutoCAD 2023电气版</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="Autodesk/AutoCAD.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh1gcgU5wFfuVp-5Q8kHe4A1?pwd=wk76#" target="_blank">AutoCAD 2022电气版</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="Autodesk/AutoCAD.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh1jInRB97BoRGiW-zFnp0A1?pwd=d9s3#" target="_blank">AutoCAD 2021电气版</a>
+</div>
+</div>
+</div>
+<div class="sw-title">
+<span class="cursor sw-title6">
+<i class="down-arrow">▸</i>
+<span style="margin-left: 0px;">AutoCAD机械版</span>
+</span>
+</div>
+<div class="sw-item" id="Autodesk-m6" style="display:none">
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="Autodesk/AutoCAD.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh1pf_aiU3u7eM-7FMNVc9A1?pwd=4e5s#" target="_blank">AutoCAD 2025机械版</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="Autodesk/AutoCAD.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKyHRgbRVa4DbzTH_Gzu9ZmA1?pwd=kdwi#" target="_blank">AutoCAD 2024机械版</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="Autodesk/AutoCAD.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh1stk1eJExPTzDPgNFHinA1?pwd=r3ts#" target="_blank">AutoCAD 2023机械版</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="Autodesk/AutoCAD.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh1uy8P2-weiYTsiImoyHeA1?pwd=dk89#" target="_blank">AutoCAD 2022机械版</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="Autodesk/AutoCAD.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh1x-mWZpYS-bV9o28NjamA1?pwd=zvt2#" target="_blank">AutoCAD 2021机械版</a>
+</div>
+</div>
+</div>
+<div class="sw-title">
+<span class="cursor sw-title7">
+<i class="down-arrow">▸</i>
+<span style="margin-left: 0px;">中望CAD基础版</span>
+</span>
+</div>
+<div class="sw-item" id="Autodesk-m7" style="display:none">
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="Autodesk/zhongwang.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh20eDWcHKtls7WUNdUx_XA1?pwd=g66q#" target="_blank">中望CAD基础版 2024</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="Autodesk/zhongwang.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh249aMnD6XEiKW_LtNbUOA1?pwd=2yta#" target="_blank">中望CAD基础版 2023</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="Autodesk/zhongwang.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh27266HTk2H22Wk_aflDlA1?pwd=3uu3#" target="_blank">中望CAD基础版 2021</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="Autodesk/zhongwang.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh29jKVO7YpDRAmsGcnQBKA1?pwd=xhfd#" target="_blank">中望CAD基础版 2020</a>
+</div>
+</div>
+</div>
+<div class="sw-title">
+<span class="cursor sw-title9">
+<i class="down-arrow">▸</i>
+<span style="margin-left: 0px;">中望CAD机械版</span>
+</span>
+</div>
+<div class="sw-item" id="Autodesk-m8" style="display:none">
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="Autodesk/zhongwang.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh2DaYOF0Y4_XXgYE55CxTA1?pwd=6ge3#" target="_blank">中望CAD机械版2024</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="Autodesk/zhongwang.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh2FQxkCP5LfUARqMv0weLA1?pwd=edu5#" target="_blank">中望CAD机械版2023</a>
+</div>
+</div>
+</div>
+<div class="sw-title">
+<span class="cursor sw-title10">
+<i class="down-arrow">▸</i>
+<span style="margin-left: 0px;">中望CAD建筑版</span>
+</span>
+</div>
+<div class="sw-item" id="Autodesk-m9" style="display:none">
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="Autodesk/zhongwang.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh2MLWgF71EeyTTnqgznNpA1?pwd=dtnv#" target="_blank">中望CAD建筑版2024</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="Autodesk/zhongwang.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh2OgY1H5jLsgdRi7_MxeOA1?pwd=vwwu#" target="_blank">中望CAD建筑版2023</a>
+</div>
+</div>
+</div>
+<div class="sw-title">
+<span class="cursor sw-title11">
+<i class="down-arrow">▸</i>
+<span style="margin-left: 0px;">浩辰CAD</span>
+</span>
+</div>
+<div class="sw-item" id="Autodesk-m10" style="display:none">
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="Autodesk/zhongwang.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh2SiN1H5jLsgdRi7_MyNfA1?pwd=x7ca#" target="_blank">浩辰CAD 2024</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="Autodesk/zhongwang.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh2VKCqS8NwbVXslINhRQIA1?pwd=tjru#" target="_blank">浩辰CAD 2023</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="Autodesk/zhongwang.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh2Xf7hHXGSbjg3PITiL1cA1?pwd=bw7g#" target="_blank">浩辰CAD 2022</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="Autodesk/zhongwang.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh2ZZeWcHKtls7WUNdV5D-A1?pwd=c9s8#" target="_blank">浩辰CAD 2021</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="Autodesk/zhongwang.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh2anVZE9MfW5qEhImR4SfA1?pwd=4bbp#" target="_blank">浩辰CAD 2019</a>
+</div>
+</div>
+</div>
+<div class="sw-title">
+<span class="cursor sw-title12">
+<i class="down-arrow">▸</i>
+<span style="margin-left: 0px;">Civil 3D</span>
+</span>
+</div>
+<div class="sw-item" id="Autodesk-m11" style="display:none">
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="Autodesk/Civil_3D.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh2hoX6HTk2H22Wk_afsjZA1?pwd=t4uv#" target="_blank">Civil3D 2025</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="Autodesk/Civil_3D.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh2kH2aiU3u7eM-7FMNhBlA1?pwd=k7jy#" target="_blank">Civil3D 2024</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="Autodesk/Civil_3D.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh2mIlBPvguAgAigblh83KA1?pwd=dh22#" target="_blank">Civil3D  2023</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="Autodesk/Civil_3D.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh2rXXkCP5LfUARqMv12dPA1?pwd=4iib#" target="_blank">Civil3D  2022</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="Autodesk/Civil_3D.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh2th9aiU3u7eM-7FMNj9nA1?pwd=nfhb#" target="_blank">Civil3D  2021</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="Autodesk/Civil_3D.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh2yMNedh7csmMmR9chpxsA1?pwd=igsj#" target="_blank">Civil3D  2020</a>
+</div>
+</div>
+</div>
+<div class="sw-title">
+<span class="cursor sw-title13">
+<i class="down-arrow">▸</i>
+<span style="margin-left: 0px;">Maya</span>
+</span>
+</div>
+<div class="sw-item" id="Autodesk-m12" style="display:none">
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="Autodesk/Maya.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh30dgqS8NwbVXslINhZIrA1?pwd=m58w#" target="_blank">Maya 2025</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="Autodesk/Maya.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh32rEw8CpVRYpb2xup2GiA1?pwd=pn77#" target="_blank">Maya 2024</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="Autodesk/Maya.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh35anWZpYS-bV9o28Ny4ZA1?pwd=v334#" target="_blank">Maya 2023</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="Autodesk/Maya.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh38Ed1eJExPTzDPgNFZqNA1?pwd=taxx#" target="_blank">Maya 2022</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="Autodesk/Maya.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh3AU-xS0oKlysU-sphcITA1?pwd=cf5t#" target="_blank">Maya 2020</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="Autodesk/Maya.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh3CVYofhEnD_Qt6E8n6APA1?pwd=4be8#" target="_blank">Maya 2019</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="Autodesk/Maya.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh3EiwO7kLToCJWERskpRpA1?pwd=674u#" target="_blank">Maya 2018</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="Autodesk/Maya.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh3HHPP2-weiYTsiImpDf6A1?pwd=rzn3#" target="_blank">Maya 2017</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="Autodesk/Maya.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh3Jr8OF0Y4_XXgYE55St8A1?pwd=it8y#" target="_blank">Maya 2016</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="Autodesk/Maya.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh3Lo1qS8NwbVXslINhec0A1?pwd=ajwd#" target="_blank">Maya 2015</a>
+</div>
+</div>
+</div>
+<div class="sw-title">
+<span class="cursor sw-title14">
+<i class="down-arrow">▸</i>
+<span style="margin-left: 0px;">Inventor</span>
+</span>
+</div>
+<div class="sw-item" id="Autodesk-m13" style="display:none">
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="Autodesk/Inventor.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh3SBV1khMjfmDF2-2458DA1?pwd=ekub#" target="_blank">Inventor 2025</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="Autodesk/Inventor.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh3UkrZE9MfW5qEhImRGa-A1?pwd=w7p8#" target="_blank">Inventor 2024</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="Autodesk/Inventor.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh3X0n_wgh8tes74yz-vzoA1?pwd=8nw3#" target="_blank">Inventor 2023</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="Autodesk/Inventor.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh3Zm7BPvguAgAigblhIXmA1?pwd=742r#" target="_blank">Inventor 2022</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="Autodesk/Inventor.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh3axTzxH-DGDVJBCsl-MXA1?pwd=8kqz#" target="_blank">Inventor 2021</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="Autodesk/Inventor.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh3cvzWcHKtls7WUNdVHriA1?pwd=bccr#" target="_blank">Inventor 2020</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="Autodesk/Inventor.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh3f7ugF71EeyTTnqh-5SCA1?pwd=5yuf#" target="_blank">Inventor 2019</a>
+</div>
+</div>
+</div>
+<div class="sw-title">
+<span class="cursor sw-title15">
+<i class="down-arrow">▸</i>
+<span style="margin-left: 0px;">天正T20</span>
+</span>
+</div>
+<div class="sw-item" id="Autodesk-m14" style="display:none">
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="Autodesk/tianzheng_t20.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh3jFQ1H5jLsgdRi7_NERuA1?pwd=tjcx#" target="_blank">天正T20 V10.0</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="Autodesk/tianzheng_t20.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh3lfWlioIBreQj2YxPGH4A1?pwd=s5ed#" target="_blank">天正T20 V9.0</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="Autodesk/tianzheng_t20.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh3o0izxH-DGDVJBCsl1qXA1?pwd=mfca#" target="_blank">天正T20 V8.0</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="Autodesk/tianzheng_t20.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh3qpnxS0oKlysU-sphlHzA1?pwd=sbx6#" target="_blank">天正T20 V7.0</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="Autodesk/tianzheng_t20.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh3t4iVO7YpDRAmsGcnmybA1?pwd=ns94#" target="_blank">天正T20 V6.0 </a>
+</div>
+</div>
+</div>
+<div class="sw-title">
+<span class="cursor sw-title16">
+<i class="down-arrow">▸</i>
+<span style="margin-left: 0px;">SketchBook</span>
+</span>
+</div>
+<div class="sw-item" id="Autodesk-m15" style="display:none">
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="Autodesk/SketchBook.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh3wqiZd2LcT886O-9nzlbA1?pwd=2sz4#" target="_blank">SketchBook 2022</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="Autodesk/SketchBook.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh3z-A1khMjfmDF2-24DHEA1?pwd=9ujt#" target="_blank">SketchBook 2021</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="Autodesk/SketchBook.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh40LFWcHKtls7WUNdVOd7A1?pwd=pm5c#" target="_blank">SketchBook 2020</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="Autodesk/SketchBook.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh42rqofhEnD_Qt6E8nKgsA1?pwd=jkdq#" target="_blank">SketchBook 2019</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="Autodesk/SketchBook.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh44gl1eJExPTzDPgNFkypA1?pwd=qfh2#" target="_blank">SketchBook 2018</a>
+</div>
+</div>
+</div>
+<div class="sw-title">
+<span class="cursor sw-title17">
+<i class="down-arrow">▸</i>
+<span style="margin-left: 0px;">Revit</span>
+</span>
+</div>
+<div class="sw-item" id="Autodesk-m16" style="display:none">
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="Autodesk/Revit.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh4BbT5ZLbmQzc0s9klDEBA1?pwd=d6w5#" target="_blank">Revit 2025</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="Autodesk/Revit.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh4DzMP2-weiYTsiImpS49A1?pwd=ehtj#" target="_blank">Revit 2024</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="Autodesk/Revit.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh4GWDBPvguAgAigblhRwTA1?pwd=2v5b#" target="_blank">Revit 2023</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="Autodesk/Revit.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh4JneBPvguAgAigblhSYzA1?pwd=cque#" target="_blank">Revit 2022</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="Autodesk/Revit.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh4M1oMnD6XEiKW_LtO53nA1?pwd=usb9#" target="_blank">Revit 2021</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="Autodesk/Revit.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh4YXlU5wFfuVp-5Q8ktzGA1?pwd=s5hk#" target="_blank">Revit 2019</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="Autodesk/Revit.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh4bgH_wgh8tes74yz07qLA1?pwd=3kch#" target="_blank">Revit 2018</a>
+</div>
+</div>
+</div>
+<div class="sw-title">
+<span class="cursor sw-title18">
+<i class="down-arrow">▸</i>
+<span style="margin-left: 0px;">PowerMILL</span>
+</span>
+</div>
+<div class="sw-item" id="Autodesk-m17" style="display:none">
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="Autodesk/PowerMILL.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh4g6k1H5jLsgdRi7_NPcEA1?pwd=tmb3#" target="_blank">PowerMILL 2024</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="Autodesk/PowerMILL.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh4ixGO7kLToCJWERsl6c1A1?pwd=nemi#" target="_blank">PowerMILL 2023</a>
+</div>
+</div>
+</div>
+<div class="sw-title">
+<span class="cursor sw-title19">
+<i class="down-arrow">▸</i>
+<span style="margin-left: 0px;">Navisworks</span>
+</span>
+</div>
+<div class="sw-item" id="Autodesk-m18" style="display:none">
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="Autodesk/Navisworks.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh4m4OVO7YpDRAmsGcnye-A1?pwd=2ce9#" target="_blank">Navisworks 2024</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="Autodesk/Navisworks.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh4oQG1khMjfmDF2-24PiWA1?pwd=xyyt#" target="_blank">Navisworks 2023</a>
+</div>
+</div>
+</div>
+<div class="sw-title">
+<span class="cursor sw-title20">
+<i class="down-arrow">▸</i>
+<span style="margin-left: 0px;">Moldflow</span>
+</span>
+</div>
+<div class="sw-item" id="Autodesk-m19" style="display:none">
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="Autodesk/Moldflow.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh4spJWZpYS-bV9o28OJ57A1?pwd=ycv2#" target="_blank">Moldflow 2024</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="Autodesk/Moldflow.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh4wTjIaILoLIIjE97SSNzA1?pwd=srtp#" target="_blank">Moldflow 2023</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="Autodesk/Moldflow.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh4ymlmtnzq32Iti_PhCluA1?pwd=7ngc#" target="_blank">Moldflow 2021</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="Autodesk/Moldflow.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh50CfhHXGSbjg3PITio1fA1?pwd=7wdk#" target="_blank">Moldflow 2019</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="Autodesk/Moldflow.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh522-1khMjfmDF2-24SKDA1?pwd=5j7a#" target="_blank">Moldflow 2018</a>
+</div>
+</div>
+</div>
+<div class="sw-title">
+<span class="cursor sw-title21">
+<i class="down-arrow">▸</i>
+<span style="margin-left: 0px;">ArtCAM</span>
+</span>
+</div>
+<div class="sw-item" id="Autodesk-m20" style="display:none">
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="Autodesk/ArtCAM.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh55xj5ZLbmQzc0s9klOy_A1?pwd=x8th#" target="_blank">ArtCAM 2023</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="Autodesk/ArtCAM.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh5PdBxTDbJNN7yRAZUzslA1?pwd=rgt8#" target="_blank">ArtCAM 2017</a>
+</div>
+</div>
+</div>
+<div class="sw-title">
+<span class="cursor sw-title22">
+<i class="down-arrow">▸</i>
+<span style="margin-left: 0px;">Mudbox</span>
+</span>
+</div>
+<div class="sw-item" id="Autodesk-m21" style="display:none">
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="Autodesk/Mudbox.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh5SyuBPvguAgAigblheEaA1?pwd=y59k#" target="_blank">Mudbox 2024</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="Autodesk/Mudbox.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh5Uoew8CpVRYpb2xupV_OA1?pwd=qahw#" target="_blank">Mudbox 2023</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="Autodesk/Mudbox.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh5WeX3LuBm6OhK7gpZ0_BA1?pwd=vq9m#" target="_blank">Mudbox 2022</a>
+</div>
+</div>
+</div>
+<div class="sw-title">
+<span class="cursor sw-title23">
+<i class="down-arrow">▸</i>
+<span style="margin-left: 0px;">Vero visi</span>
+</span>
+</div>
+<div class="sw-item" id="Autodesk-m22" style="display:none">
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="Autodesk/Vero_visi.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh5s45U5wFfuVp-5Q8lAAeA1?pwd=hxyv#" target="_blank">Vero visi 2023</a>
+</div>
+</div>
+<div class="dlink">
+<div class="link">
+<img alt="Icon" src="Autodesk/Vero_visi.png" style="width: 25px; height: 25px; margin-left: 15px; border-radius: 10px;"/>
+<a href="https://pan.xunlei.com/s/VOKh5u9kVO7YpDRAmsGcoDRpA1?pwd=bcbs#" target="_blank">Vero visi 2021</a>
+</div>
+</div>
+</div></div>
+  </div>
+</div>
+
+
+<div class="xiazai page" id="page-游戏" style="display:none;min-height:440px"></div>
+<div class="xiazai page" id="page-办公" style="display:none;min-height:440px"></div>
+<div class="xiazai page" id="page-其他" style="display:none;min-height:440px"></div>
+<div class="xiazai page" id="page-search" style="display:none"><div id="searchResult"></div></div>
+
+<footer>
+  <p style="font-size: 15px;">免责申明：本站不以盈利为目的,下载资源均来源于网络，只做学习和交流使用，版权归原作者所有，若作商业用途，请购买正版，由于未及时购买和付费发生的侵权行为，与本站无关。
+
+如果侵犯了您的合法权益，请联系站长删除</p>
+  <p style="font-size: 15px;">Copyright © 2023-2024 归渊资源分享</p>
+</footer>
+
+<script>
+var currentCat = "Adobe";
+var input = document.getElementById("searchInput");
+var clearBtn = document.getElementById("searchClear");
+var resultBox = document.getElementById("searchResult");
+var resultPage = document.getElementById("page-search");
+
+function showCat(cat){
+  var pages = document.querySelectorAll(".xiazai.page");
+  for (var i = 0; i < pages.length; i++){
+    pages[i].style.display = (pages[i].id === "page-" + cat) ? "block" : "none";
+  }
+  currentCat = cat;
+}
+
+function doSearch(){
+  var q = input.value.trim().toLowerCase();
+  clearBtn.classList.toggle("show", q.length > 0);
+  if(!q){ showCat(currentCat); return; }
+
+  var html = "", total = 0;
+  var pages = document.querySelectorAll(".xiazai.page");
+  for (var i = 0; i < pages.length; i++){
+    var page = pages[i];
+    if(page.id === "page-search") continue;
+    var cat = page.id.replace("page-", "");
+    var catHTML = "";
+    var titles = page.querySelectorAll(".sw-title");
+    for (var k = 0; k < titles.length; k++){
+      var t = titles[k];
+      var body = t.nextElementSibling;
+      if(!body || !body.classList.contains("sw-item")) continue;
+      var gname = t.textContent.replace(/\s+/g, " ").trim();
+      var matched = [];
+      var links = body.querySelectorAll(".dlink");
+      for (var L = 0; L < links.length; L++){
+        var a = links[L].querySelector("a");
+        if(!a) continue;
+        if(a.textContent.toLowerCase().indexOf(q) > -1 || gname.toLowerCase().indexOf(q) > -1){
+          matched.push(links[L].outerHTML);
+        }
+      }
+      if(matched.length){
+        total += matched.length;
+        catHTML += '<div class="sr-group"><div class="t">' + gname + '<span>' + matched.length +
+          ' 条</span></div><div class="sw-item" style="display:flex">' + matched.join("") + '</div></div>';
+      }
+    }
+    if(catHTML) html += '<div class="sr-cat">' + cat + '</div>' + catHTML;
+  }
+  resultBox.innerHTML = total
+    ? '<div class="sr-tip">共找到 ' + total + ' 条结果</div>' + html
+    : '<div class="sr-empty">没有搜到相关内容，换个关键词试试</div>';
+  var pages2 = document.querySelectorAll(".xiazai.page");
+  for(var n = 0; n < pages2.length; n++){
+    pages2[n].style.display = (pages2[n].id === "page-search") ? "block" : "none";
+  }
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+input.addEventListener("input", doSearch);
+input.addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); doSearch(); } });
+document.getElementById("searchBtn").addEventListener("click", doSearch);
+clearBtn.addEventListener("click", function(){ input.value = ""; doSearch(); input.focus(); });
+
+document.addEventListener("click", function(e){
+  var m = e.target.closest(".mulu");
+  if(m){
+    var cat = m.getAttribute("data-cat");
+    input.value = ""; clearBtn.classList.remove("show");
+    showCat(cat);
+    var mulu = document.querySelectorAll(".mulu");
+    for(var j = 0; j < mulu.length; j++){
+      mulu[j].classList.toggle("on", mulu[j] === m);
+    }
+    window.scrollTo({top:0, behavior:"smooth"});
+    return;
+  }
+  var t = e.target.closest(".sw-title");
+  if(t){
+    var body = t.nextElementSibling;
+    if(!body || !body.classList.contains("sw-item")) return;
+    var open = body.style.display !== "none";
+    body.style.display = open ? "none" : "flex";
+    var ar = t.querySelector(".down-arrow");
+    if(ar) ar.classList.toggle("open", !open);
+    t.classList.toggle("open", !open);
+  }
+});
+
+(function(){
+  var wrap = document.querySelector(".ruanjian");
+  if(wrap && resultPage && resultPage.parentElement !== wrap) wrap.appendChild(resultPage);
+  // 新增分类页也统一挂到 .ruanjian 下，保证并排布局
+  var allPages = document.querySelectorAll(".xiazai.page");
+  for(var q = 0; q < allPages.length; q++){
+    if(wrap && allPages[q].parentElement !== wrap) wrap.appendChild(allPages[q]);
+  }
+  var homeNav = document.querySelector('.mulu[data-cat="Adobe"]');
+  if(homeNav) homeNav.classList.add("on");
+  // 把分组下第一个软件图标搬到分组标题左侧
+  (function addGroupIcons(){
+    var titles = document.querySelectorAll(".sw-title");
+    for(var i = 0; i < titles.length; i++){
+      var t = titles[i];
+      if(t.querySelector(".sw-icon")) continue;
+      var body = t.nextElementSibling;
+      if(!body || !body.classList.contains("sw-item")) continue;
+      var imgs = body.querySelectorAll("img");
+      var src = "";
+      for(var k = 0; k < imgs.length; k++){
+        if(imgs[k].getAttribute("src")){ src = imgs[k].getAttribute("src"); break; }
+      }
+      if(!src) continue;
+      var icon = document.createElement("img");
+      icon.className = "sw-icon";
+      icon.src = src;
+      icon.alt = "";
+      icon.onerror = function(){ this.style.display = "none"; };
+      var arrowEl = t.querySelector(".down-arrow");
+      if(arrowEl && arrowEl.parentNode) t.insertBefore(arrowEl, t.firstChild);
+      t.insertBefore(icon, arrowEl ? arrowEl.nextSibling : t.firstChild);
+    }
+  })();
+
+  var homePage = document.getElementById("page-Adobe");
+  if(homePage){ homePage.style.display = "block"; }
+})();
+
+</script>
+</body>
+</html>
